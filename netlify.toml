@@ -1,6 +1,12 @@
 # Plain static site: no build step. Netlify serves this folder as-is.
 [build]
   publish = "."
+  # Overrides the "npm run build" set in the Netlify UI: there is nothing to build.
+  command = "echo 'Static site, nothing to build'"
+
+[build.environment]
+  # Netlify wrongly attached the Next.js runtime; this is not a Next.js site.
+  NETLIFY_NEXT_PLUGIN_SKIP = "true"
 
 [[headers]]
   for = "/*"
